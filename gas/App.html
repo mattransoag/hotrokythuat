@@ -1,4 +1,34 @@
-<!doctype html><html lang="vi"><head><base target="_top"><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box}body{margin:0;background:#f5f6f8;font:15px system-ui,Arial;color:#334155}.wrap{max-width:820px;margin:auto;background:white;padding:24px;border-radius:14px;border:1px solid #e2e8f0}h2{margin:0 0 22px;padding:15px;background:linear-gradient(100deg,#b71e16,#f34a05);border-bottom:4px solid #ffbd0a;color:white;text-align:center;border-radius:10px;font-size:19px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:flex;flex-direction:column;gap:7px}.full{grid-column:1/-1}label{font-weight:700}input,select,textarea{padding:12px;border:1px solid #cbd5e1;border-radius:7px;font:inherit;width:100%}textarea{min-height:120px}button{background:#ffbd0a;color:#9c1c15;border:0;border-radius:7px;padding:14px;font:inherit;font-weight:800;cursor:pointer;width:100%;margin-top:18px}button:disabled{opacity:.6;cursor:wait}.msg{white-space:pre-wrap;line-height:1.65;padding:15px;border-radius:8px;background:#e9f5ec;margin-top:16px}.err{background:#fff0ed;color:#a21b17}.tabs{display:flex;gap:10px;margin-bottom:18px}.tabs button{margin:0;background:#edf2f7;color:#475569}.tabs button.active{background:#b91f17;color:white}.hidden{display:none}.small{font-size:13px;color:#64748b;line-height:1.6}@media(max-width:620px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.wrap{padding:12px}h2{font-size:16px}}.stats{display:flex;gap:12px;flex-wrap:wrap}.stat{padding:14px;background:#f1f5f9;border-radius:8px}.stat b{display:block;font-size:22px;color:#b91c1c}.ticket{border:1px solid #ddd;border-radius:9px;padding:14px;margin:12px 0;white-space:pre-wrap}.ticket button{margin-top:8px}.ticket{display:grid;gap:10px}.ticket p{margin:0}.admin-tools{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.admin-tools input,.admin-tools select{flex:1;min-width:170px}.admin-actions{display:flex;gap:10px}.admin-actions button{flex:1}.empty{text-align:center;padding:22px;background:#f1f5f9;border-radius:10px}.lookup-line{display:flex;gap:8px;align-items:stretch}.lookup-line input{flex:1;min-width:0}.lookup-line button{width:auto;min-width:125px;margin:0;background:#242a31;color:#fff}.stat{border-top:4px solid #2563eb;min-width:120px;flex:1}.stat:nth-child(2){border-color:#eab308}.stat:nth-child(3){border-color:#ef4444}.stat:nth-child(4){border-color:#16a34a}.stat b{font-size:30px}.admin-tools{margin-top:18px}@media(max-width:620px){.lookup-line{flex-wrap:wrap}.lookup-line input{flex-basis:calc(50% - 4px)}.lookup-line button{width:100%}}.stats{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px!important;margin:18px 0 22px}.stat{background:#fff!important;border:1px solid #e5e7eb;border-top:5px solid #2563eb!important;box-shadow:0 6px 18px #0f172a0b;border-radius:12px!important;text-align:center;padding:19px 8px!important;color:#64748b;font-size:13px;font-weight:700}.stat b{font-size:34px!important;line-height:1.35;color:#2563eb!important}.stat:nth-child(2){border-top-color:#ef4444!important}.stat:nth-child(2) b{color:#ef4444!important}.stat:nth-child(3){border-top-color:#f59e0b!important}.stat:nth-child(3) b{color:#d97706!important}.stat:nth-child(4){border-top-color:#16a34a!important}.stat:nth-child(4) b{color:#16a34a!important}.admin-actions{display:flex;gap:10px}.admin-actions button{width:auto;flex:1;margin:0;background:#f8fafc;color:#334155;border:1px solid #cbd5e1}.admin-actions button:last-child{background:#fff1f2;color:#be123c}.admin-tools{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin:18px 0}.ticket{box-shadow:0 3px 12px #0f172a0b;border-color:#e2e8f0}@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-tools{grid-template-columns:1fr}} .ticket-status{display:inline-block;margin:6px 0 9px;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:750;background:#fff4d6;color:#9a6700}.ticket-status[data-status="Hoàn thành"]{background:#dcfce7;color:#166534}.ticket-status[data-status="Đang xử lý"]{background:#dbeafe;color:#1d4ed8}.ticket-status[data-status="Chờ tiếp nhận"]{background:#fff1f2;color:#be123c}.ticket strong{display:block}.support-report{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:15px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px}.support-report label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700}.support-report input,.support-report select{background:#fff}@media(max-width:520px){.support-report{grid-template-columns:1fr}}.evidence-wrap{margin:12px 0}.evidence-btn{display:inline-flex;align-items:center;justify-content:center;background:#eef2ff;color:#1e40af;border:1px solid #bfdbfe;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer}.evidence-btn:disabled{opacity:.65;cursor:wait}.evidence-viewer{margin-top:10px;padding:10px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc}.evidence-viewer[hidden]{display:none}.evidence-viewer img{display:block;max-width:100%;max-height:480px;object-fit:contain;margin:auto;border-radius:8px}</style></head><body><div class="wrap"><div class="tabs" id="appTabs" <? if (entryView === 'admin') { ?>style="display:none"<? } ?>><? if (entryView !== 'admin') { ?><button class="active" onclick="switchTab('send',this)">GỬI YÊU CẦU</button><button onclick="switchTab('lookup',this)">TRA CỨU</button><? } ?></div><section id="send"><h2>ⓘ THÔNG TIN CÁ NHÂN / ĐƠN VỊ GỬI</h2><form id="f"><div class="grid"><div class="field"><label>Họ và tên *</label><input name="name" required maxlength="100"></div><div class="field"><label>Đơn vị *</label><input name="unit" required maxlength="150"></div><div class="field"><label>Số điện thoại</label><input name="phone" maxlength="20"></div><div class="field"><label>Email nhận phản hồi *</label><input name="email" type="email" required maxlength="160"></div><div class="field full"><label>Nền tảng gặp sự cố *</label><select name="category" required><option value="">Chọn hệ thống nền tảng...</option><option>Phần mềm tác nghiệp</option><option>Chữ ký số</option><option>Chuyển đổi số</option><option>Khác</option></select></div><div class="field full"><label>Tiêu đề lỗi / Yêu cầu *</label><input name="subject" required maxlength="180"></div><div class="field full"><label>Mô tả chi tiết *</label><textarea name="detail" required maxlength="5000"></textarea></div></div><div class="field full"><label for="image">Ảnh minh chứng (JPG, PNG, WebP – tối đa 3 MB)</label><input id="image" name="imageFile" type="file" accept="image/jpeg,image/png,image/webp"></div><p class="small">Ảnh lưu riêng tư trên Google Drive của đơn vị, không công khai qua mã tra cứu.</p><p class="small">Không nhập mật khẩu, mã OTP hoặc thông tin bí mật. Mã phiếu và mã xác thực được gửi qua Gmail.</p><button id="sendBtn">➤ GỬI YÊU CẦU</button></form><div id="sendMsg" role="status"></div></section><section id="lookup" class="hidden"><h2>TRA CỨU YÊU CẦU CỦA TÔI</h2><p class="small">Nhập mã hồ sơ để xem trạng thái xử lý. Thông tin chi tiết được bảo vệ.</p><form id="lf"><div class="lookup-line"><input name="id" aria-label="Mã phiếu" placeholder="Mã phiếu (AG-...)" required><button id="lookupBtn">Tra cứu</button></div></form><div id="lookupMsg" role="status"></div></section><section id="admin" class="hidden"><h2>QUẢN TRỊ – VŨ DUY KHÁNH</h2><form id="adminLogin"><label>Tên đăng nhập</label><input name="username" value="admin" required><label>Mật khẩu</label><input type="password" name="password" required><button>ĐĂNG NHẬP</button></form><div id="adminDash" class="hidden"><div class="admin-actions"><button type="button" onclick="loadAdmin()">Làm mới</button><button type="button" onclick="logoutAdmin()">Đăng xuất</button></div><div class="stats" id="adminStats"></div><div class="admin-tools"><input id="adminSearch" placeholder="Tìm mã phiếu, tên, đơn vị, tiêu đề"><select id="adminFilter"><option value="active" selected>Hồ sơ cần xử lý</option><option value="">Tất cả hồ sơ</option><option>Chờ tiếp nhận</option><option>Đang xử lý</option><option>Hoàn thành</option></select></div><div id="adminTickets"></div></div><div id="adminMsg" role="status"></div></section></div><script>
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><base target="_top"><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box}body{margin:0;background:#f5f6f8;font:15px system-ui,Arial;color:#334155}.wrap{max-width:820px;margin:auto;background:white;padding:24px;border-radius:14px;border:1px solid #e2e8f0}h2{margin:0 0 22px;padding:15px;background:linear-gradient(100deg,#b71e16,#f34a05);border-bottom:4px solid #ffbd0a;color:white;text-align:center;border-radius:10px;font-size:19px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:flex;flex-direction:column;gap:7px}.full{grid-column:1/-1}label{font-weight:700}input,select,textarea{padding:12px;border:1px solid #cbd5e1;border-radius:7px;font:inherit;width:100%}textarea{min-height:120px}button{background:#ffbd0a;color:#9c1c15;border:0;border-radius:7px;padding:14px;font:inherit;font-weight:800;cursor:pointer;width:100%;margin-top:18px}button:disabled{opacity:.6;cursor:wait}.msg{white-space:pre-wrap;line-height:1.65;padding:15px;border-radius:8px;background:#e9f5ec;margin-top:16px}.err{background:#fff0ed;color:#a21b17}.tabs{display:flex;gap:10px;margin-bottom:18px}.tabs button{margin:0;background:#edf2f7;color:#475569}.tabs button.active{background:#b91f17;color:white}.hidden{display:none}.small{font-size:13px;color:#64748b;line-height:1.6}@media(max-width:620px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.wrap{padding:12px}h2{font-size:16px}}.stats{display:flex;gap:12px;flex-wrap:wrap}.stat{padding:14px;background:#f1f5f9;border-radius:8px}.stat b{display:block;font-size:22px;color:#b91c1c}.ticket{border:1px solid #ddd;border-radius:9px;padding:14px;margin:12px 0;white-space:pre-wrap}.ticket button{margin-top:8px}.ticket{display:grid;gap:10px}.ticket p{margin:0}.admin-tools{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.admin-tools input,.admin-tools select{flex:1;min-width:170px}.admin-actions{display:flex;gap:10px}.admin-actions button{flex:1}.empty{text-align:center;padding:22px;background:#f1f5f9;border-radius:10px}.lookup-line{display:flex;gap:8px;align-items:stretch}.lookup-line input{flex:1;min-width:0}.lookup-line button{width:auto;min-width:125px;margin:0;background:#242a31;color:#fff}.stat{border-top:4px solid #2563eb;min-width:120px;flex:1}.stat:nth-child(2){border-color:#eab308}.stat:nth-child(3){border-color:#ef4444}.stat:nth-child(4){border-color:#16a34a}.stat b{font-size:30px}.admin-tools{margin-top:18px}@media(max-width:620px){.lookup-line{flex-wrap:wrap}.lookup-line input{flex-basis:calc(50% - 4px)}.lookup-line button{width:100%}}.stats{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px!important;margin:18px 0 22px}.stat{background:#fff!important;border:1px solid #e5e7eb;border-top:5px solid #2563eb!important;box-shadow:0 6px 18px #0f172a0b;border-radius:12px!important;text-align:center;padding:19px 8px!important;color:#64748b;font-size:13px;font-weight:700}.stat b{font-size:34px!important;line-height:1.35;color:#2563eb!important}.stat:nth-child(2){border-top-color:#ef4444!important}.stat:nth-child(2) b{color:#ef4444!important}.stat:nth-child(3){border-top-color:#f59e0b!important}.stat:nth-child(3) b{color:#d97706!important}.stat:nth-child(4){border-top-color:#16a34a!important}.stat:nth-child(4) b{color:#16a34a!important}.admin-actions{display:flex;gap:10px}.admin-actions button{width:auto;flex:1;margin:0;background:#f8fafc;color:#334155;border:1px solid #cbd5e1}.admin-actions button:last-child{background:#fff1f2;color:#be123c}.admin-tools{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin:18px 0}.ticket{box-shadow:0 3px 12px #0f172a0b;border-color:#e2e8f0}@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-tools{grid-template-columns:1fr}} .ticket-status{display:inline-block;margin:6px 0 9px;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:750;background:#fff4d6;color:#9a6700}.ticket-status[data-status="Hoàn thành"]{background:#dcfce7;color:#166534}.ticket-status[data-status="Đang xử lý"]{background:#dbeafe;color:#1d4ed8}.ticket-status[data-status="Chờ tiếp nhận"]{background:#fff1f2;color:#be123c}.ticket strong{display:block}.support-report{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:15px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px}.support-report label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700}.support-report input,.support-report select{background:#fff}@media(max-width:520px){.support-report{grid-template-columns:1fr}}.evidence-wrap{margin:12px 0}.evidence-btn{display:inline-flex;align-items:center;justify-content:center;background:#eef2ff;color:#1e40af;border:1px solid #bfdbfe;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer}.evidence-btn:disabled{opacity:.65;cursor:wait}.evidence-viewer{margin-top:10px;padding:10px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc}.evidence-viewer[hidden]{display:none}.evidence-viewer img{display:block;max-width:100%;max-height:480px;object-fit:contain;margin:auto;border-radius:8px}.v43{margin:14px 0;color:#173754}.bar43,.tools43{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.bar43{justify-content:space-between;background:#123969;color:white;padding:13px 16px;border-radius:12px}
+.v43 details,#rating43{border:1px solid #dbe4ef;border-radius:12px;padding:14px;margin:10px 0;background:white}
+.v43 summary,#rating43 summary{font-weight:700;cursor:pointer;padding:4px 0}
+.tools43{margin:10px 0}.tools43>*{flex:1 1 126px;min-width:0}.tools43 button,.v43 button{font-size:13px;padding:10px 12px;width:auto;margin:0}
+#charts43{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px;margin:14px 0}
+#charts43>div{background:#f5f8fc;border-radius:12px;padding:12px;max-height:215px;overflow:auto;font-size:13px}
+#charts43 meter{width:100%;display:block;height:12px}#charts43 p{margin:9px 0 2px;overflow-wrap:anywhere}
+#adminStats{display:grid;grid-template-columns:repeat(auto-fit,minmax(98px,1fr));gap:6px}
+#adminStats .stat{padding:10px 4px;font-size:12px}
+#alert43:not(:empty),.late43{color:#982f12;background:#fff3df;padding:10px;border-radius:8px;margin:8px 0}
+#admin .ticket{overflow-wrap:anywhere;min-width:0}#admin .ticket>*{max-width:100%}
+#admin .ticket [role=status],#config43{white-space:pre-wrap;overflow-wrap:anywhere}
+[hidden]{display:none!important}#admin input,#admin textarea,#admin select{min-width:0}
+@media(max-width:600px){.admin-tools,.support-report{display:grid!important;grid-template-columns:1fr!important}.v43 details{padding:9px}#admin .ticket{padding:12px}.tools43>*{flex-basis:110px}}
+</style></head><body><div class="wrap"><div class="tabs" id="appTabs" <? if (entryView === 'admin') { ?>style="display:none"<? } ?>><? if (entryView !== 'admin') { ?><button class="active" onclick="switchTab('send',this)">GỬI YÊU CẦU</button><button onclick="switchTab('lookup',this)">TRA CỨU</button><? } ?></div><section id="send"><h2>ⓘ THÔNG TIN CÁ NHÂN / ĐƠN VỊ GỬI</h2><form id="f"><div class="grid"><div class="field"><label>Họ và tên *</label><input name="name" required maxlength="100"></div><div class="field"><label>Đơn vị *</label><input name="unit" required maxlength="150"></div><div class="field"><label>Số điện thoại</label><input name="phone" maxlength="20"></div><div class="field"><label>Email nhận phản hồi *</label><input name="email" type="email" required maxlength="160"></div><div class="field full"><label>Nền tảng gặp sự cố *</label><select name="category" required><option value="">Chọn hệ thống nền tảng...</option><option>Phần mềm tác nghiệp</option><option>Chữ ký số</option><option>Chuyển đổi số</option><option>Khác</option></select></div><div class="field full"><label>Tiêu đề lỗi / Yêu cầu *</label><input name="subject" required maxlength="180"></div><div class="field full"><label>Mô tả chi tiết *</label><textarea name="detail" required maxlength="5000"></textarea></div></div><div class="field full"><label for="image">Ảnh minh chứng (JPG, PNG, WebP – tối đa 3 MB)</label><input id="image" name="imageFile" type="file" accept="image/jpeg,image/png,image/webp"></div><p class="small">Ảnh lưu riêng tư trên Google Drive của đơn vị, không công khai qua mã tra cứu.</p><p class="small">Không nhập mật khẩu, mã OTP hoặc thông tin bí mật. Mã phiếu và mã xác thực được gửi qua Gmail.</p><button id="sendBtn">➤ GỬI YÊU CẦU</button></form><div id="sendMsg" role="status"></div></section><section id="lookup" class="hidden"><h2>TRA CỨU YÊU CẦU CỦA TÔI</h2><p class="small">Nhập mã hồ sơ để xem trạng thái xử lý. Thông tin chi tiết được bảo vệ.</p><form id="lf"><div class="lookup-line"><input name="id" aria-label="Mã phiếu" placeholder="Mã phiếu (AG-...)" required><button id="lookupBtn">Tra cứu</button></div></form><div id="lookupMsg" role="status"></div><details id="rating43"><summary>Đánh giá hồ sơ hoàn thành</summary><p>Nhập mã phiếu ở trên và mã xác thực đã nhận khi gửi yêu cầu.</p><input id="code43" type="password" placeholder="Mã xác thực"><select id="score43"><option value="">Chọn mức hài lòng</option><option value="5">5 · Rất hài lòng</option><option value="4">4 · Hài lòng</option><option value="3">3 · Bình thường</option><option value="2">2 · Chưa hài lòng</option><option value="1">1 · Rất không hài lòng</option></select><button id="rateButton43" onclick="submitRating43()">Gửi đánh giá</button><div id="rateMsg43" role="status"></div></details></section><section id="admin" class="hidden"><h2>QUẢN TRỊ – VŨ DUY KHÁNH</h2><form id="adminLogin"><label>Tên đăng nhập</label><input name="username" value="admin" required><label>Mật khẩu</label><input type="password" name="password" required><button>ĐĂNG NHẬP</button></form><div id="adminDash" class="hidden"><div class="admin-actions"><button type="button" onclick="loadAdmin()">Làm mới</button><button type="button" onclick="logoutAdmin()">Đăng xuất</button></div><div class="v43">
+<div class="bar43"><strong>Hỗ trợ kỹ thuật · 4.3</strong><span id="role43"></span></div>
+<div id="alert43" role="status"></div>
+<details open><summary>Tổng quan và báo cáo</summary>
+<div class="tools43"><select id="period43" aria-label="Kỳ báo cáo"><option value="">Toàn bộ</option><option value="1">Hôm nay</option><option value="7">Tuần này</option><option value="30">Tháng này</option><option value="90">Quý này</option><option value="365">Năm nay</option><option value="custom">Tùy chọn</option></select>
+<label>Từ ngày gửi <input type="date" id="from43"></label><label>Đến ngày <input type="date" id="to43"></label></div>
+<div class="stats" id="adminStats"></div>
+<div id="info43"></div><div id="charts43"></div>
+<div class="tools43 owner43"><button onclick="download43('xlsx')">Excel</button><button onclick="download43('docx')">Word</button><button onclick="download43('pdf')">PDF</button><span id="export43msg"></span></div></details>
+<details class="owner43"><summary>Cấu hình, cán bộ và sao lưu</summary>
+<label>Hạn xử lý theo giờ liên tục (0 để tắt)<input id="hours43" type="number" min="0" max="8760"></label>
+<label>Mẫu trả lời · mỗi dòng một mẫu, tối đa 20 mẫu<textarea id="templates43" rows="5"></textarea></label>
+<button onclick="configure43()">Lưu cấu hình</button>
+<hr><label>Tên cán bộ<input id="staff43" autocomplete="off"></label><label>Mật khẩu mới<input type="password" id="pass43" autocomplete="new-password"></label>
+<div class="tools43"><button onclick="account43(false)">Cấp / đặt lại mật khẩu</button><button onclick="account43(true)">Thu hồi tài khoản</button><button id="activate43" onclick="start43()">Kích hoạt V4.3</button><button onclick="copy43()">Sao lưu ngay</button></div>
+<p id="config43" role="status"></p></details></div>
+<div class="admin-tools"><input id="adminSearch" placeholder="Tìm mã phiếu, tên, đơn vị, tiêu đề"><select id="adminFilter"><option value="late">Quá hạn</option><option>Đã tiếp nhận</option><option>Chờ đơn vị bổ sung</option><option value="active" selected>Hồ sơ cần xử lý</option><option value="">Tất cả hồ sơ</option><option>Chờ tiếp nhận</option><option>Đang xử lý</option><option>Hoàn thành</option></select></div><div id="adminTickets"></div></div><div id="adminMsg" role="status"></div></section></div><script>
 function switchTab(id,btn){document.querySelectorAll('section').forEach(x=>x.classList.toggle('hidden',x.id!==id));document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active')}
 function msg(id,t,error){const x=document.getElementById(id);x.className='msg'+(error?' err':'');x.textContent=t}
 document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();const b=document.getElementById('sendBtn');b.disabled=true;const p=Object.fromEntries(new FormData(this).entries());delete p.imageFile;const file=document.getElementById('image').files[0];if(file&&file.size>3*1024*1024){b.disabled=false;msg('sendMsg','Ảnh vượt quá 3 MB',true);return}if(file&&!['image/jpeg','image/png','image/webp'].includes(file.type)){b.disabled=false;msg('sendMsg','Chỉ nhận JPG, PNG, WebP',true);return}msg('sendMsg','Đang tiếp nhận...');const send=()=>google.script.run.withSuccessHandler(r=>{b.disabled=false;msg('sendMsg','Đã tiếp nhận yêu cầu!\nMã phiếu: '+r.id+'\nMã xác thực: '+r.verificationCode+'\n'+(r.emailSent?'Đã gửi thông báo đến Gmail.':'Gửi Gmail chưa thành công. Vui lòng lưu hai mã trên để tra cứu.'));document.getElementById('f').reset()}).withFailureHandler(e=>{b.disabled=false;msg('sendMsg',e.message||'Có lỗi xảy ra',true)}).submitTicket(p);if(file){const reader=new FileReader();reader.onload=()=>{p.image={type:file.type,data:String(reader.result).split(',')[1]};send()};reader.onerror=()=>{b.disabled=false;msg('sendMsg','Không đọc được ảnh',true)};reader.readAsDataURL(file)}else send()});
@@ -8,28 +38,174 @@ const ENTRY_VIEW=<?!= JSON.stringify(entryView) ?>;
 (function(){const tab=ENTRY_VIEW==='admin'?'admin':ENTRY_VIEW==='lookup'?'lookup':'send';const button=Array.from(document.querySelectorAll('#appTabs button')).find(b=>b.textContent.trim()===(tab==='lookup'?'TRA CỨU':'GỬI YÊU CẦU'));if(tab==='admin'){document.querySelectorAll('section').forEach(x=>x.classList.toggle('hidden',x.id!=='admin'))}else switchTab(tab,button)})();
 const VISITOR_ID=<?!= JSON.stringify(visitorId) ?>;
 (function(){try{const id=VISITOR_ID;google.script.run.withSuccessHandler(function(stats){if(stats&&typeof stats.today==='number'&&typeof stats.total==='number')window.top.postMessage({type:'mttq-visit-stats',visitor:VISITOR_ID,today:stats.today,total:stats.total},'https://mattransoag.github.io')}).getPublicVisitStats(id)}catch(e){}})();
+const localDraft43=new Map();
+const el43=id=>document.getElementById(id),done43='Hoàn thành';
+let profile43={},settings={},poll43,page43=1;
+function call43(method,...args){
+ const token=adminToken;
+ return new Promise((resolve,reject)=>google.script.run.withSuccessHandler(v=>{if(token===adminToken)resolve(v)}).withFailureHandler(e=>{if(token===adminToken)reject(e)})[method](...args));
+}
+function inPeriod43(r){
+ const a=el43('from43').value,b=el43('to43').value;
+ return (!a||r.day>=a)&&(!b||r.day&&r.day<=b);
+}
+function late43(r){return settings.hours>0&&r.created&&r.status!==done43&&Date.now()>r.created+settings.hours*3600000}
+function refresh43(){if(saving)return;page43=1;drawCounts();renderAdminTickets()}
+el43('period43').onchange=function(){
+ const d=new Date(Date.now()+7*3600000),end=d.toISOString().slice(0,10);
+ if(this.value==='custom')return;
+ if(this.value==='7')d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7);
+ if(+this.value>=30)d.setUTCDate(1);
+ if(this.value==='90')d.setUTCMonth(Math.floor(d.getUTCMonth()/3)*3);
+ if(this.value==='365')d.setUTCMonth(0);
+ el43('from43').value=this.value?d.toISOString().slice(0,10):'';
+ el43('to43').value=this.value?end:'';
+ refresh43();
+};
+for(const id of ['from43','to43'])el43(id).onchange=()=>{el43('period43').value='custom';refresh43()};
+function drawCounts(){
+ const rows=allAdminTickets.filter(inPeriod43),done=rows.filter(r=>r.status===done43),rated=rows.filter(r=>r.rating),timed=done.filter(r=>r.created&&r.closed>=r.created);
+ const stats=el43('adminStats');stats.replaceChildren();
+ const count=s=>rows.filter(r=>r.status===s).length;
+ const pct=(n,d)=>d?(100*n/d).toFixed(1)+'%':'—';
+ for(const [label,n] of [['Tổng',rows.length],['Chờ',count('Chờ tiếp nhận')],['Đã nhận',count('Đã tiếp nhận')],['Đang xử lý',count('Đang xử lý')],['Chờ bổ sung',count('Chờ đơn vị bổ sung')],['Hoàn thành',done.length],['Quá hạn',settings.hours?rows.filter(late43).length:'Tắt'],['Hài lòng ≥4★',pct(rated.filter(r=>r.rating>=4).length,rated.length)]]){
+  const box=document.createElement('div'),b=document.createElement('b');box.className='stat';b.textContent=n;box.append(b,label);stats.append(box);
+ }
+ const docs=rows.filter(r=>r.digitalCount!==''&&Number(r.documentCount)>0);
+ el43('info43').textContent='Hoàn thành '+pct(done.length,rows.length)+' · '+new Set(rows.map(r=>r.unit)).size+' đơn vị · '+rated.length+' đánh giá · TB xử lý '+(timed.length?(timed.reduce((a,r)=>a+r.closed-r.created,0)/timed.length/3600000).toFixed(1)+' giờ':'—')+' · VBĐT '+pct(docs.reduce((a,r)=>a+Number(r.digitalCount),0),docs.reduce((a,r)=>a+Number(r.documentCount),0))+' · Hạn '+(settings.hours?settings.hours+' giờ':'chưa đặt');
+ const charts=el43('charts43');charts.replaceChildren();
+ for(const [title,key] of [['Theo ngày gửi','day'],['Nhóm hỗ trợ','category'],['Đơn vị','unit'],['Hình thức','supportForm'],['Tiến độ','status']]){
+  const groups=new Map(),box=document.createElement('div'),head=document.createElement('strong');head.textContent=title;box.append(head);
+  for(const r of rows){const k=r[key]||'Chưa ghi nhận';groups.set(k,(groups.get(k)||0)+1)}
+  for(const [k,n] of [...groups].sort((a,b)=>key==='day'?b[0].localeCompare(a[0]):b[1]-a[1])){
+   const p=document.createElement('p'),bar=document.createElement('meter');p.textContent=k+' · '+n;bar.max=rows.length;bar.value=n;box.append(p,bar);
+  }
+  charts.append(box);
+ }
+}
+function init43(data){
+ settings=data;page43=1;
+ document.querySelectorAll('.owner43').forEach(x=>x.hidden=profile43.role!=='admin');
+ el43('role43').textContent=profile43.username+' · '+(profile43.role==='admin'?'Quản trị':'Cán bộ');
+ el43('templates43').value=data.templates.join('\n');el43('hours43').value=data.hours;
+ el43('activate43').hidden=data.background;
+ el43('config43').textContent='Gmail '+(data.background?'chạy nền':'gửi trực tiếp')+' · Sao lưu gần nhất '+(data.backup||'chưa ghi nhận');
+ el43('alert43').textContent='';
+ clearInterval(poll43);
+ const latest=allAdminTickets[0]?.id||'';
+ poll43=setInterval(async()=>{
+  if(!adminToken||saving||document.hidden)return;
+  drawCounts();
+  try{const id=await call43('latest43',adminToken);if(id&&id!==latest)el43('alert43').textContent='Có hồ sơ mới '+id+'. Bấm Làm mới để xem.'}
+  catch(e){clearInterval(poll43);el43('alert43').textContent=e.message}
+ },60000);
+}
+async function configure43(){
+ try{
+  const lines=el43('templates43').value.split('\n').map(x=>x.trim()).filter(Boolean),hours=Number(el43('hours43').value);
+  el43('config43').textContent=await call43('settings43',adminToken,lines,hours);
+  settings.templates=lines;settings.hours=hours;refresh43();
+ }catch(e){el43('config43').textContent=e.message}
+}
+async function account43(remove){
+ const name=el43('staff43').value.trim();
+ if(!name||!confirm((remove?'Thu hồi quyền của ':'Cấp hoặc đổi mật khẩu cho ')+name+'?'))return;
+ try{el43('config43').textContent=await call43('staff43',adminToken,name,el43('pass43').value,remove)}
+ catch(e){el43('config43').textContent=e.message}finally{el43('pass43').value=''}
+}
+async function start43(){
+ if(!confirm('Tạo bản sao bảng tính, cập nhật danh sách trạng thái, bật lịch Gmail và sao lưu hằng ngày?'))return;
+ const b=el43('activate43');b.disabled=true;
+ try{el43('config43').textContent=await call43('activate43',adminToken);b.hidden=true}
+ catch(e){el43('config43').textContent=e.message}finally{b.disabled=false}
+}
+async function copy43(){
+ const box=el43('config43');box.textContent='Đang sao lưu…';
+ try{const a=document.createElement('a');a.href=await call43('backup43',adminToken);a.target='_blank';a.rel='noopener';a.textContent='Mở bản sao Google Sheets';box.replaceChildren(a)}
+ catch(e){box.textContent=e.message}
+}
+async function download43(format){
+ const box=el43('export43msg');box.textContent='Đang tạo báo cáo…';
+ try{
+  const r=await call43('export43',adminToken,format,el43('from43').value,el43('to43').value);
+  const a=document.createElement('a');a.download='Bao_cao_ho_tro.'+format;a.textContent='Tải '+a.download;
+  a.href=URL.createObjectURL(new Blob([Uint8Array.from(atob(r.data),c=>c.charCodeAt(0))],{type:r.mime}));box.replaceChildren(a);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),300000);
+ }catch(e){box.textContent=e.message}
+}
+async function submitRating43(){
+ const b=el43('rateButton43');b.disabled=true;
+ try{el43('rateMsg43').textContent=await call43('rate43',el43('lf').elements.id.value,el43('code43').value,Number(el43('score43').value));el43('code43').value=''}
+ catch(e){el43('rateMsg43').textContent=e.message}finally{b.disabled=false}
+}
+function tools43(item,card,select,result,supportForm,progress,completion,digital,total,feedback){
+ const bar=document.createElement('div');bar.className='tools43';
+ const controls=[select,result,supportForm,progress,completion,digital,total];
+ const key='draft43:'+profile43.username+':'+item.id;
+ function remember(){
+  localDraft43.set(key,{version:item.version,values:controls.map(x=>x.value)});
+  try{sessionStorage.setItem(key,JSON.stringify({version:item.version,values:controls.map(x=>x.value)}));feedback.textContent='Đã lưu nháp trong thẻ này'}
+  catch{feedback.textContent='Trình duyệt không cho lưu nháp. Hãy giữ trang mở.'}
+ }
+ function action(label,run){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=run;bar.append(b)}
+ function restore(d){controls.forEach((el,i)=>el.value=d.values[i]);feedback.textContent='Đã khôi phục nháp. Kiểm tra trước khi lưu.'}
+ try{
+  const d=localDraft43.get(key)||JSON.parse(sessionStorage.getItem(key)||'null');
+  if(d&&d.version===item.version)restore(d);
+  else if(d){feedback.textContent='Hồ sơ đã thay đổi kể từ bản nháp.';action('Xem nháp cũ',()=>feedback.textContent=d.values.join(' · '))}
+ }catch{}
+ controls.forEach(x=>x.addEventListener('input',remember));
+ select.addEventListener('change',remember);
+ const menu=document.createElement('select');menu.add(new Option('Chèn trả lời mẫu',''));
+ settings.templates.forEach(t=>menu.add(new Option(t,t)));
+ menu.onchange=()=>{if(menu.value){result.value+=(result.value?'\n':'')+menu.value;menu.value='';remember()}};bar.append(menu);
+ for(const label of item.status===done43?['Mở lại']:['Đã tiếp nhận','Đang xử lý','Chờ đơn vị bổ sung','Hoàn thành']){
+  action(label,()=>{select.value=label==='Mở lại'?'Đang xử lý':label;select.dispatchEvent(new Event('change'));result.focus()});
+ }
+ action('Sao chép mã',async()=>{try{await navigator.clipboard.writeText(item.id);feedback.textContent='Đã sao chép mã'}catch{prompt('Sao chép mã',item.id)}});
+ const history=document.createElement('div');history.style.whiteSpace='pre-wrap';
+ action('Lịch sử',async()=>{if(history.textContent){history.textContent='';return}history.textContent='Đang tải…';try{history.textContent=await call43('history43',adminToken,item.id)}catch(e){history.textContent=e.message}});
+ if(late43(item)||item.priority==='Khẩn'){const flag=document.createElement('strong');flag.className='late43';flag.textContent=[late43(item)?'Quá hạn':'',item.priority==='Khẩn'?'Khẩn':''].filter(Boolean).join(' · ');card.append(flag)}
+ card.append(bar,history);
+ return {menu,clear(){localDraft43.delete(key);try{sessionStorage.removeItem(key)}catch{}}};
+}
+
 let adminToken='';
-document.getElementById('adminLogin').addEventListener('submit',function(e){e.preventDefault();const p=Object.fromEntries(new FormData(this).entries());google.script.run.withSuccessHandler(r=>{adminToken=r.token;document.getElementById('adminLogin').classList.add('hidden');document.getElementById('adminDash').classList.remove('hidden');loadAdmin()}).withFailureHandler(e=>msg('adminMsg',e.message,true)).adminLogin(p.username,p.password)});
-function logoutAdmin(){loadingVersion++;if(adminToken)google.script.run.adminLogout(adminToken);adminToken='';document.getElementById('adminDash').classList.add('hidden');document.getElementById('adminLogin').classList.remove('hidden');document.getElementById('adminLogin').reset()}
+document.getElementById('adminLogin').addEventListener('submit',function(e){e.preventDefault();const p=Object.fromEntries(new FormData(this).entries());google.script.run.withSuccessHandler(r=>{adminToken=r.token;profile43=r;el43("adminLogin").reset();document.getElementById('adminLogin').classList.add('hidden');document.getElementById('adminDash').classList.remove('hidden');loadAdmin()}).withFailureHandler(e=>msg('adminMsg',e.message,true)).adminLogin(p.username,p.password)});
+function logoutAdmin(){
+ clearInterval(poll43);localDraft43.clear();allAdminTickets=[];profile43={};settings={};
+ for(const id of ['adminTickets','adminStats','charts43','adminMsg','info43','config43','alert43','export43msg'])el43(id).replaceChildren();
+ for(const id of ['adminSearch','staff43','pass43','templates43','from43','to43','period43'])el43(id).value='';
+ el43('adminFilter').value='active';
+ try{Object.keys(sessionStorage).filter(k=>k.startsWith('draft43:')).forEach(k=>sessionStorage.removeItem(k))}catch{}
+ loadingVersion++;if(adminToken)google.script.run.adminLogout(adminToken);adminToken='';document.getElementById('adminDash').classList.add('hidden');document.getElementById('adminLogin').classList.remove('hidden');document.getElementById('adminLogin').reset()}
 let allAdminTickets=[],loadingVersion=0,saving=false,adminCounts;
 function setSaving(value){
  saving=value;
- document.querySelectorAll('#adminDash button,#adminSearch,#adminFilter').forEach(el=>{
+ document.querySelectorAll('#adminDash button,#adminSearch,#adminFilter,#period43,#from43,#to43').forEach(el=>{
   if(value){if(!el.disabled){el.dataset.saveLock='1';el.disabled=true}}
   else if(el.dataset.saveLock){delete el.dataset.saveLock;el.disabled=false}
  });
 }
-document.getElementById('adminSearch').addEventListener('input',renderAdminTickets);
-document.getElementById('adminFilter').addEventListener('change',renderAdminTickets);
+document.getElementById('adminSearch').addEventListener('input',()=>{page43=1;renderAdminTickets()});
+document.getElementById('adminFilter').addEventListener('change',()=>{page43=1;renderAdminTickets()});
 function renderAdminTickets(){
  if(saving)return;
  const q=document.getElementById('adminSearch').value.trim().toLocaleLowerCase('vi');
  const status=document.getElementById('adminFilter').value;
- const items=allAdminTickets.filter(x=>(status==='active'?x.status!=='Hoàn thành':(!status||x.status===status))&&(!q||[x.id,x.name,x.unit,x.subject,x.email].join(' ').toLocaleLowerCase('vi').includes(q)));
+ const items=allAdminTickets.filter(x=>inPeriod43(x)&&(status==='late'?late43(x):status==='active'?x.status!=='Hoàn thành':(!status||x.status===status))&&(!q||[x.id,x.name,x.unit,x.subject,x.email].join(' ').toLocaleLowerCase('vi').includes(q)));
  const list=document.getElementById('adminTickets');list.textContent='';
  if(!items.length){const empty=document.createElement('p');empty.className='empty';empty.textContent=allAdminTickets.length?(status==='active'?'Không còn hồ sơ cần xử lý. Chọn “Hoàn thành” hoặc “Tất cả hồ sơ” để xem hồ sơ đã lưu.':'Không có hồ sơ phù hợp bộ lọc.'):'Chưa có hồ sơ hợp lệ. Anh có thể gửi một yêu cầu thử nghiệm.';list.appendChild(empty);return}
- items.forEach(item=>{
-  const card=document.createElement('div');card.className='ticket';
+ items.sort((a,b)=>Number(!!late43(b))-Number(!!late43(a))||Number(b.priority==='Khẩn')-Number(a.priority==='Khẩn'));
+ const pages=Math.ceil(items.length/20);page43=Math.min(page43,pages);
+ if(pages>1){
+  const nav=document.createElement('div');nav.className='tools43';
+  for(const step of [-1,1]){
+   const b=document.createElement('button');b.textContent=step<0?'Trang trước':'Trang sau';b.disabled=page43+step<1||page43+step>pages;
+   b.onclick=()=>{page43+=step;renderAdminTickets()};nav.append(b);if(step<0)nav.append(page43+' / '+pages+' · '+items.length+' hồ sơ');
+  }list.append(nav);
+ }
+ items.slice((page43-1)*20,page43*20).forEach(item=>{
+  const card=document.createElement('div');card.className='ticket';card.dataset.id=item.id;
   const heading=document.createElement('strong');heading.textContent=item.id+' – '+item.name+' ('+item.unit+')';
   const desc=document.createElement('p');desc.textContent=item.subject+'\n'+item.detail;
   const meta=document.createElement('small');meta.textContent='Ngày gửi: '+item.date+' · Email: '+item.email;
@@ -51,7 +227,7 @@ function renderAdminTickets(){
    };
    wrap.append(btn,viewer);card.appendChild(wrap);
   }
-  const select=document.createElement('select');['Chờ tiếp nhận','Đang xử lý','Hoàn thành'].forEach(v=>{const op=document.createElement('option');op.value=v;op.textContent=v;select.appendChild(op)});select.value=item.status;
+  const select=document.createElement('select');['Chờ tiếp nhận','Đã tiếp nhận','Đang xử lý','Chờ đơn vị bổ sung','Hoàn thành'].forEach(v=>{const op=document.createElement('option');op.value=v;op.textContent=v;select.appendChild(op)});select.value=item.status;
   const result=document.createElement('textarea');result.placeholder='Nhập kết quả xử lý';result.value=item.result;
   const reportBox=document.createElement('div');reportBox.className='support-report';
   const makeField=(title,control)=>{const label=document.createElement('label');label.textContent=title;label.appendChild(control);reportBox.appendChild(label);return control};
@@ -59,21 +235,23 @@ function renderAdminTickets(){
   const progress=document.createElement('select');['Chờ tiếp nhận','Đang tiến hành','Hoàn thành'].forEach(v=>progress.add(new Option(v,v)));progress.value=item.progress||(item.status==='Hoàn thành'?'Hoàn thành':item.status==='Đang xử lý'?'Đang tiến hành':'Chờ tiếp nhận');makeField('Tiến độ thực hiện',progress);
   const numberField=(title,value,max)=>{const el=document.createElement('input');el.type='number';el.min='0';el.step='1';if(max!=null)el.max=String(max);el.value=value===undefined||value===null?'':value;makeField(title,el);return el};
   const completion=numberField('Tỷ lệ hoàn thành (%)',item.completion,100);
-  select.addEventListener('change',()=>{if(select.value==='Hoàn thành'){progress.value='Hoàn thành';completion.value='100'}});
+  select.addEventListener('change',()=>{if(select.value==='Hoàn thành'){progress.value='Hoàn thành';completion.value='100'}else{if(completion.value==='100')completion.value='';progress.value=select.value==='Chờ tiếp nhận'?'Chờ tiếp nhận':'Đang tiến hành'}});
   const feedback=document.createElement('div');
   feedback.setAttribute('role','status');
+  const digital=numberField('Số VBĐT',item.digitalCount),total=numberField('Tổng văn bản',item.documentCount);
+  const draft=tools43(item,card,select,result,supportForm,progress,completion,digital,total,feedback);
   const button=document.createElement('button');button.textContent='Lưu cập nhật';
   button.onclick=()=>{
    const nextStatus=select.value, nextResult=result.value.trim();
-   if(nextStatus==='Hoàn thành'&&!nextResult){msg('adminMsg','Cần nhập kết quả xử lý trước khi hoàn thành.',true);return}
+   if(nextStatus==='Hoàn thành'&&!nextResult){feedback.textContent='Cần nhập kết quả trước khi hoàn thành.';result.focus();return}
    if(saving)return;
    loadingVersion++;
    setSaving(true);
-   const fields=[select,result,supportForm,progress,completion];
+   const fields=[select,result,supportForm,progress,completion,digital,total,draft.menu];
    fields.forEach(el=>el.disabled=true);
    button.textContent='Đang lưu...';
    feedback.textContent='';
-   button.after(feedback);
+   
    const slow=setTimeout(()=>feedback.textContent='Đang chờ máy chủ xác nhận. Vui lòng giữ trang mở.',8000);
    function unlock(){
     clearTimeout(slow);setSaving(false);
@@ -87,33 +265,26 @@ function renderAdminTickets(){
    google.script.run.withSuccessHandler(r=>{
     if(!r||!r.ok||r.status!==nextStatus)return failed();
     unlock();
-    const keys={'Chờ tiếp nhận':'pending','Đang xử lý':'working','Hoàn thành':'done'};
-    if(item.status!==r.status){
-     adminCounts[keys[item.status]]--;adminCounts[keys[r.status]]++;drawCounts();
-    }
-    Object.assign(item,{status:r.status,result:r.result,supportForm:r.supportForm,progress:r.progress,completion:r.completion});
+    draft.clear();
+    Object.assign(item,{version:r.version,closed:r.closed,status:r.status,result:r.result,supportForm:r.supportForm,progress:r.progress,completion:r.completion,digitalCount:digital.value,documentCount:total.value});
+    drawCounts();
     result.value=r.result;progress.value=r.progress;completion.value=r.completion;
     statusBadge.textContent=r.status;statusBadge.dataset.status=r.status;
     const issues=(r.warnings||[]).slice();
-    if(!r.unchanged&&!r.mailSent)issues.push('Gmail');
+    if(!r.unchanged&&!r.queued&&!r.mailSent)issues.push('Gmail');
     const note=item.id+' · '+r.status+(r.unchanged?' đã được ghi nhận.':' đã lưu.')+
-      (issues.length?' Cần kiểm tra: '+issues.join(', '):r.mailSent?' Đã gửi Gmail.':'');
+      (issues.length?' Cần kiểm tra: '+issues.join(', '):r.queued?' Đã xếp hàng gửi Gmail.':r.mailSent?' Đã gửi Gmail.':'');
     feedback.textContent=note;
     msg('adminMsg',note,issues.length>0);
-    const filter=document.getElementById('adminFilter').value;
-    if(filter&&(filter==='active'?r.status==='Hoàn thành':filter!==r.status)){
-     card.remove();
-     if(!list.children.length)renderAdminTickets();
-     document.getElementById('adminMsg').scrollIntoView({block:'nearest'});
-    }
-   }).withFailureHandler(failed).adminUpdateTicket(adminToken,item.id,nextStatus,nextResult,{expectedStatus:item.status,expectedResult:item.result,supportForm:supportForm.value,progress:progress.value,completion:completion.value,digitalCount:item.digitalCount??'',documentCount:item.documentCount??''})
+    el43('alert43').textContent=note;
+    renderAdminTickets();
+    const current=Array.from(el43('adminTickets').querySelectorAll('.ticket')).find(x=>x.dataset.id===item.id);
+    if(current)current.querySelector('[role=status]').textContent=note;
+    else el43('alert43').scrollIntoView({block:'nearest'});
+   }).withFailureHandler(failed).adminUpdateTicket(adminToken,item.id,nextStatus,nextResult,{version:item.version,expectedStatus:item.status,expectedResult:item.result,supportForm:supportForm.value,progress:progress.value,completion:completion.value,digitalCount:digital.value,documentCount:total.value})
   };
-  card.append(select,result,reportBox,button);list.appendChild(card);
+  card.append(select,result,reportBox,button,feedback);list.appendChild(card);
  })
-}
-function drawCounts(){
-  const stats=document.getElementById('adminStats');stats.textContent='';
-  [['Tổng',adminCounts.total],['Chờ',adminCounts.pending],['Đang xử lý',adminCounts.working],['Hoàn thành',adminCounts.done]].forEach(x=>{const el=document.createElement('div');el.className='stat';const b=document.createElement('b');b.textContent=x[1];el.append(b,document.createTextNode(x[0]));stats.appendChild(el)});
 }
 function loadAdmin(successNote){
  if(saving)return;
@@ -122,8 +293,8 @@ function loadAdmin(successNote){
  google.script.run.withSuccessHandler(data=>{
   if(version!==loadingVersion)return;
   if(successNote)msg('adminMsg',successNote,!successNote.includes('gửi thông báo Gmail'));else document.getElementById('adminMsg').textContent='';
-  adminCounts=data.stats;drawCounts();
-  allAdminTickets=data.items||[];renderAdminTickets()
+  
+  allAdminTickets=data.items||[];init43(data);drawCounts();renderAdminTickets()
  }).withFailureHandler(e=>{if(version!==loadingVersion)return;msg('adminMsg',e.message,true);if(String(e.message).includes('hết hạn'))logoutAdmin()}).adminListTickets(adminToken)
 }
 </script></body></html>
