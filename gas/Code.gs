@@ -138,14 +138,13 @@ function install43(){
  const active=SpreadsheetApp.getActiveSpreadsheet();
  if(!active||active.getId()!==props43_().getProperty('SHEET_ID'))
    throw Error('Hãy mở Apps Script từ bảng tính quản lý hồ sơ đã cấu hình.');
- SpreadsheetApp.getUi(); // Chỉ cho chạy trong ngữ cảnh bảng tính, chặn lời gọi từ Web App.
  const lock=LockService.getScriptLock();lock.waitLock(10000);
  try{install43_()}finally{lock.releaseLock()}
- active.toast('Đã sao lưu và cài lịch Gmail, sao lưu tự động.','V4.3',8);
+ console.log('V4.3 đã sao lưu và cài lịch Gmail, sao lưu tự động.');
 }
 function confirmInstall43_(){
  const ui=SpreadsheetApp.getUi();
- if(ui.alert('Kích hoạt V4.3','Tạo bản sao, cập nhật trạng thái và cài lịch Gmail, sao lưu bằng tài khoản hiện tại?',ui.ButtonSet.YES_NO)===ui.Button.YES)install43();
+ if(ui.alert('Kích hoạt V4.3','Tạo bản sao, cập nhật trạng thái và cài lịch Gmail, sao lưu bằng tài khoản hiện tại?',ui.ButtonSet.YES_NO)===ui.Button.YES){install43();ui.alert('Đã kích hoạt V4.3.')}
 }
 function onOpen(){
  SpreadsheetApp.getUi().createMenu('MTTQ - Quản lý hồ sơ')
