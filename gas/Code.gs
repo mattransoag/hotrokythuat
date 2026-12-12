@@ -30,6 +30,14 @@ function hienThiTatCaHoSo(){
 }
 const SUPPORT_FORMS=['Trực tuyến','Trực tiếp'];
 const PROGRESS=['Chờ tiếp nhận','Đang tiến hành','Hoàn thành'];
+function reportRow_(r,i){return [i+1,r[0],safeCell(r[4]),safeCell(r[9]+(r[10]?' – '+r[10]:'')),r[20]||'',r[21]|| (r[11]==='Hoàn thành'?'Hoàn thành':r[11]==='Đang xử lý'?'Đang tiến hành':'Chờ tiếp nhận'),r[22]===''?'':r[22],r[23]===''?'':r[23],r[24]===''?'':r[24],r[25]===''?'':r[25],safeCell(r[12]||''),r[26]||'']}
+function syncReportRow_(ss,r){
+ const sheet=ss.getSheetByName(SHEETS.REPORT);
+ const last=sheet&&sheet.getLastRow();
+ const index=last>1?sheet.getRange(2,2,last-1,1).getDisplayValues().findIndex(x=>x[0]===r[0]):-1;
+ if(index<0)return setupSupportReport_(ss);
+ sheet.getRange(index+2,1,1,12).setValues([reportRow_(r,index)]);
+}
 function setupSupportReport_(ss){
  let sh=ss.getSheetByName(SHEETS.REPORT)||ss.insertSheet(SHEETS.REPORT);
  const heads=['STT','Mã phiếu','Đơn vị được hỗ trợ','Nội dung kỹ thuật hỗ trợ cụ thể','Hình thức','Tiến độ thực hiện','Tỷ lệ hoàn thành (%)','Số VBĐT','Tổng VB','Tỷ lệ VBĐT (%)','Kết quả xử lý','Ngày hoàn thành'];
@@ -37,7 +45,7 @@ function setupSupportReport_(ss){
  sh.setFrozenRows(1);sh.setColumnWidth(3,220);sh.setColumnWidth(4,360);sh.setColumnWidth(11,300);
  const source=ss.getSheetByName(SHEETS.TICKETS),last=source.getLastRow();
  const rows=last<2?[]:source.getRange(2,1,last-1,HEADERS.length).getValues().filter(r=>validTicketId_(r[0]));
- const out=rows.map((r,i)=>[i+1,r[0],r[4],r[9]+(r[10]?' – '+r[10]:''),r[20]||'',r[21]|| (r[11]==='Hoàn thành'?'Hoàn thành':r[11]==='Đang xử lý'?'Đang tiến hành':'Chờ tiếp nhận'),r[22]===''?'':r[22],r[23]===''?'':r[23],r[24]===''?'':r[24],r[25]===''?'':r[25],r[12]||'',r[26]||'']);
+ const out=rows.map((r,i)=>reportRow_(r,i));
  if(sh.getLastRow()>1)sh.getRange(2,1,sh.getLastRow()-1,heads.length).clearContent();
  if(out.length)sh.getRange(2,1,out.length,heads.length).setValues(out);
 }
@@ -154,6 +162,9 @@ function notifyTicketRow_(sh,row){
  if(!STATUS.includes(sh.getRange(row,12).getValue()))return;
  const status=sh.getRange(row,12).getValue(),result=String(sh.getRange(row,13).getValue()||'');
  sh.getRange(row,14).setValue(new Date());setupSupportReport_(db());logTicket(r[0],'Cập nhật trạng thái',status);refreshDashboard_(db());
+ return sendUpdateMail_(sh,row,r,status,result);
+}
+function sendUpdateMail_(sh,row,r,status,result){
  try{MailApp.sendEmail({to:r[5],subject:'[MTTQ An Giang] Cập nhật phiếu '+r[0],body:'Mã phiếu: '+r[0]+'\nTrạng thái: '+status+'\nKết quả: '+(result||'Chưa có')+'\n\nVui lòng tra cứu bằng mã phiếu và mã xác thực đã nhận.'});sh.getRange(row,15).setValue(new Date());return {mailSent:true}}catch(err){logTicket(r[0],'Lỗi gửi Gmail',String(err).slice(0,250));return {mailSent:false,mailError:String(err).slice(0,250)}}
 }
 
@@ -187,8 +198,10 @@ function adminListTickets(token){
  const statuses=sh.getRange(2,12,last-1,1).getDisplayValues();
  validRows.forEach(row=>{const status=statuses[row-2][0];if(status==='Chờ tiếp nhận')counts.pending++;else if(status==='Đang xử lý')counts.working++;else if(status==='Hoàn thành')counts.done++});
  const recent=validRows.slice(-200).reverse();
- const items=recent.map(row=>{const r=sh.getRange(row,1,1,HEADERS.length).getDisplayValues()[0];return {id:r[0],date:r[2],name:r[3],unit:r[4],email:r[5],category:r[7],subject:r[9],detail:r[10],status:r[11],result:r[12]||'',image:r[15]||'',imageResult:r[19]||'',supportForm:r[20]||'',progress:r[21]||'',completion:r[22]===''?'':r[22],digitalCount:r[23]===''?'':r[23],documentCount:r[24]===''?'':r[24],digitalRate:r[25]===''?'':r[25]}});
- refreshDashboard_(db());return {items,stats:counts};
+ const start=recent[recent.length-1];
+ const batch=recent.length?sh.getRange(start,1,recent[0]-start+1,HEADERS.length).getDisplayValues():[];
+ const items=recent.map(row=>{const r=batch[row-start];return {id:r[0],date:r[2],name:r[3],unit:r[4],email:r[5],category:r[7],subject:r[9],detail:r[10],status:r[11],result:r[12]||'',image:r[15]||'',imageResult:r[19]||'',supportForm:r[20]||'',progress:r[21]||'',completion:r[22]===''?'':r[22],digitalCount:r[23]===''?'':r[23],documentCount:r[24]===''?'':r[24],digitalRate:r[25]===''?'':r[25]}});
+ return {items,stats:counts};
 }
 /** Chỉ Admin đã đăng nhập mới được xem ảnh minh chứng của đúng hồ sơ. */
 function adminGetEvidence(token,ticketId){
@@ -236,15 +249,39 @@ function adminUpdateTicket(token,id,status,result,report){
  const effectiveProgress=status==='Hoàn thành'?'Hoàn thành':progress|| (status==='Đang xử lý'?'Đang tiến hành':'Chờ tiếp nhận');
  const effectiveCompletion=status==='Hoàn thành'?100:completion;
  const rate=digitalCount!==''&&documentCount!==''&&documentCount>0?Math.round(digitalCount/documentCount*10000)/100:'';
- const prior=sh.getRange(row,21,1,7).getValues()[0];
+ const lock=LockService.getScriptLock();
+ if(!lock.tryLock(10000))throw Error('Hệ thống đang bận. Vui lòng thử lại.');
+ try{
+ const range=sh.getRange(row,1,1,HEADERS.length);
+ const before=range.getValues()[0];
+ if(before[0]!==id)throw Error('Vị trí hồ sơ đã thay đổi. Hãy làm mới.');
+ const prior=before.slice(20,27);
  const next=[supportForm,effectiveProgress,effectiveCompletion,digitalCount,documentCount,rate,status==='Hoàn thành'?prior[6]||new Date():''];
- const reportChanged=next.some((v,j)=>j!==6&&String(v)!==String(prior[j]));
- const previous=sh.getRange(row,12,1,2).getDisplayValues()[0];if(previous[0]===status&&previous[1]===result&&!reportChanged)return {ok:true,unchanged:true};sh.getRange(row,13).setValue(safeCell(result));sh.getRange(row,12).setValue(status);
- sh.getRange(row,19).setValue(status==='Hoàn thành');
+ const done=status==='Hoàn thành';
+ const matches=r=>r[0]===id&&r[11]===status&&String(r[12])===result&&
+   (r[18]===true)===done&&next.every((v,j)=>v instanceof Date?r[20+j] instanceof Date:String(v)===String(r[20+j]));
+ const reply={ok:true,status,result,supportForm,progress:effectiveProgress,completion:effectiveCompletion};
+ if(matches(before))return {...reply,unchanged:true};
+ if(report.expectedStatus!=null&&(before[11]!==report.expectedStatus||String(before[12])!==report.expectedResult))
+   throw Error('Hồ sơ đã được cập nhật ở cửa sổ khác. Hãy làm mới trước khi lưu.');
  sh.getRange(row,21,1,7).setValues([next]);
- setupSupportReport_(db());
- const notification=notifyTicketRow_(sh,row);
- return {ok:true,mailSent:!!(notification&&notification.mailSent),mailError:notification&&notification.mailError||''};
+ sh.getRange(row,19).setValue(done);
+ sh.getRange(row,13).setNumberFormat("@");
+ sh.getRange(row,12,1,3).setValues([[status,safeCell(result),new Date()]]);
+ SpreadsheetApp.flush();
+ const saved=range.getValues()[0];
+ if(!matches(saved))throw Error('Chưa xác nhận đủ dữ liệu. Hãy làm mới để kiểm tra.');
+ const warnings=[];
+ function attempt(label,fn){
+   try{return fn()}catch(e){console.error(label,String(e));warnings.push(label)}
+ }
+ const ss=sh.getParent();
+ attempt('báo cáo',()=>syncReportRow_(ss,saved));
+ attempt('thống kê',()=>refreshDashboard_(ss));
+ attempt('lịch sử',()=>logTicket(id,'Cập nhật trạng thái',status));
+ const mail=attempt('thông báo',()=>sendUpdateMail_(sh,row,saved,status,result));
+ return {...reply,warnings,mailSent:!!(mail&&mail.mailSent)};
+ }finally{lock.releaseLock()}
 }
 
 /** Đếm phiên truy cập công khai, không lưu IP, email hoặc dữ liệu cá nhân. */
