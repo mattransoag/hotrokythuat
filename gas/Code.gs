@@ -322,7 +322,7 @@ function getPublicVisitStats(visitorId){
   return {today:Number(props.getProperty(dailyKey)||0),total:Number(props.getProperty(totalKey)||0)};
  }finally{lock.releaseLock()}
 }
-function doGet(e){const t=HtmlService.createTemplateFromFile('App');t.visitorId=e&&e.parameter?String(e.parameter.visitor||'').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,80):'';t.entryView=e&&e.parameter&&['send','lookup','admin'].includes(e.parameter.view)?e.parameter.view:'send';return t.evaluate().setTitle('Hỗ trợ kỹ thuật MTTQ An Giang').addMetaTag('viewport','width=device-width,initial-scale=1').setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)}
+function doGet(e){const t=HtmlService.createTemplateFromFile('App');t.visitorId=e&&e.parameter?String(e.parameter.visitor||'').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,80):'';t.entryView=e&&e.parameter&&['send','lookup','sim','admin'].includes(e.parameter.view)?e.parameter.view:'send';return t.evaluate().setTitle('Hỗ trợ kỹ thuật MTTQ An Giang').addMetaTag('viewport','width=device-width,initial-scale=1').setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)}
 
 const TZ43='Asia/Ho_Chi_Minh';
 function props43_(){return PropertiesService.getScriptProperties()}
@@ -473,4 +473,32 @@ function activate43(token){
  const lock=LockService.getScriptLock();lock.waitLock(10000);
  try{install43_();return 'Đã sao lưu, cập nhật trạng thái và cài lịch gửi thư, sao lưu.'}
  finally{lock.releaseLock()}
+}
+function normalizeSimPhone_(v){let s=String(v||'').replace(/\D/g,'');if(s.indexOf('84')===0&&s.length===11)s='0'+s.slice(2);return s}
+function parseSimDate_(s){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||''));if(!m)return null;const d=new Date(+m[1],+m[2]-1,+m[3]);return d.getFullYear()===+m[1]&&d.getMonth()===+m[2]-1&&d.getDate()===+m[3]?d:null}
+function submitSimRegistration(p){
+ p=p||{};
+ const fullName=clean(p.fullName,120),birthDate=clean(p.birthDate,20),idNumber=String(p.idNumber||'').replace(/\D/g,''),issueDate=clean(p.issueDate,20),email=clean(p.email,160).toLowerCase(),organization=clean(p.organization,250),position=clean(p.position,150),phone=normalizeSimPhone_(p.phone),carrier=clean(p.carrier,30);
+ if(!fullName||!birthDate||!issueDate||!email||!organization||!position||!carrier)throw Error('Vui lòng nhập đầy đủ thông tin đăng ký SIM số.');
+ if(!/^\d{12}$/.test(idNumber))throw Error('Số định danh phải gồm đúng 12 chữ số.');
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))throw Error('Email công vụ chưa đúng định dạng.');
+ if(!/^0\d{9}$/.test(phone))throw Error('Số điện thoại di động phải gồm 10 chữ số và bắt đầu bằng 0.');
+ if(['Viettel','Vinaphone','Mobifone','Khác'].indexOf(carrier)<0)throw Error('Vui lòng chọn nhà mạng.');
+ const bd=parseSimDate_(birthDate),idd=parseSimDate_(issueDate);
+ if(!bd||!idd||bd>=idd||idd>new Date())throw Error('Ngày sinh hoặc ngày cấp số định danh chưa hợp lệ.');
+ const lock=LockService.getScriptLock();lock.waitLock(20000);
+ try{
+  const ss=db(),headers=['ThoiGianDangKy','HoTen','NgaySinh','SoDinhDanh','NgayCap','EmailCongVu','CoQuanToChuc','ChucVu','SoDienThoai','NhaMang'];
+  let sh=ss.getSheetByName('DangKySimSo');
+  if(!sh)sh=ss.insertSheet('DangKySimSo');
+  if(sh.getLastRow()===0){sh.appendRow(headers);sh.setFrozenRows(1);['C','D','E','I'].forEach(c=>sh.getRange(c+':'+c).setNumberFormat('@'));sh.getRange(1,1,1,headers.length).setFontWeight('bold');}
+  const rows=sh.getLastRow()>1?sh.getRange(2,4,sh.getLastRow()-1,6).getDisplayValues():[];
+  for(let i=0;i<rows.length;i++){
+   if(String(rows[i][0]||'').replace(/\D/g,'')===idNumber)throw Error('Số định danh này đã được đăng ký SIM số. Vui lòng không đăng ký lại.');
+   if(normalizeSimPhone_(rows[i][5])===phone)throw Error('Số điện thoại này đã được đăng ký SIM số. Vui lòng không đăng ký lại.');
+  }
+  sh.appendRow([new Date(),safeCell(fullName),birthDate,idNumber,issueDate,safeCell(email),safeCell(organization),safeCell(position),phone,carrier]);
+  SpreadsheetApp.flush();
+  return {ok:true,message:'Đăng ký SIM số thành công. Thông tin đã được ghi nhận.'};
+ }finally{lock.releaseLock()}
 }
