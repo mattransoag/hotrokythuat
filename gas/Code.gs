@@ -479,7 +479,7 @@ function parseSimDate_(s){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||'')
 function submitSimRegistration(p){
  p=p||{};
  const fullName=clean(p.fullName,120),birthDate=clean(p.birthDate,20),idNumber=String(p.idNumber||'').replace(/\D/g,''),issueDate=clean(p.issueDate,20),email=clean(p.email,160).toLowerCase(),organization=clean(p.organization,250),position=clean(p.position,150),phone=normalizeSimPhone_(p.phone),carrier=clean(p.carrier,30);
- if(!fullName||!birthDate||!issueDate||!email||!organization||!position||!carrier)throw Error('Vui lòng nhập đầy đủ thông tin đăng ký SIM số.');
+ if(!fullName||!birthDate||!issueDate||!email||!organization||!position||!carrier)throw Error('Vui lòng nhập đầy đủ thông tin đăng ký SIM ký số.');
  if(!/^\d{12}$/.test(idNumber))throw Error('Số định danh phải gồm đúng 12 chữ số.');
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))throw Error('Email công vụ chưa đúng định dạng.');
  if(!/^0\d{9}$/.test(phone))throw Error('Số điện thoại di động phải gồm 10 chữ số và bắt đầu bằng 0.');
@@ -494,11 +494,11 @@ function submitSimRegistration(p){
   if(sh.getLastRow()===0){sh.appendRow(headers);sh.setFrozenRows(1);['C','D','E','I'].forEach(c=>sh.getRange(c+':'+c).setNumberFormat('@'));sh.getRange(1,1,1,headers.length).setFontWeight('bold');}
   const rows=sh.getLastRow()>1?sh.getRange(2,4,sh.getLastRow()-1,6).getDisplayValues():[];
   for(let i=0;i<rows.length;i++){
-   if(String(rows[i][0]||'').replace(/\D/g,'')===idNumber)throw Error('Số định danh này đã được đăng ký SIM số. Vui lòng không đăng ký lại.');
-   if(normalizeSimPhone_(rows[i][5])===phone)throw Error('Số điện thoại này đã được đăng ký SIM số. Vui lòng không đăng ký lại.');
+   if(String(rows[i][0]||'').replace(/\D/g,'')===idNumber)throw Error('Số định danh này đã được đăng ký SIM ký số. Vui lòng không đăng ký lại.');
+   if(normalizeSimPhone_(rows[i][5])===phone)throw Error('Số điện thoại này đã được đăng ký SIM ký số. Vui lòng không đăng ký lại.');
   }
   sh.appendRow([new Date(),safeCell(fullName),birthDate,idNumber,issueDate,safeCell(email),safeCell(organization),safeCell(position),phone,carrier]);
   SpreadsheetApp.flush();
-  return {ok:true,message:'Đăng ký SIM số thành công. Thông tin đã được ghi nhận.'};
+  return {ok:true,message:'Đăng ký SIM ký số thành công. Thông tin đã được ghi nhận.'};
  }finally{lock.releaseLock()}
 }
